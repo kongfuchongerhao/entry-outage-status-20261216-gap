@@ -34,6 +34,15 @@ def build_line():
         )
     if len(line.encode("utf-8")) != EXPECTED_LENGTH:
         raise SystemExit("the entry must stay at 50 bytes")
+    # The joke needs exactly two beats: the calm claim, then the
+    # admission that undercuts it. Guard both the sentence count
+    # and the single space joining them, so a future edit cannot
+    # quietly flatten the turn into one long reassurance.
+    sentences = [part for part in line.split(". ") if part]
+    if len(sentences) != 2:
+        raise SystemExit("the entry needs exactly two sentences")
+    if "  " in line or line != line.strip():
+        raise SystemExit("the entry must not carry stray spaces")
     return line
 
 
